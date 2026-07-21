@@ -15,6 +15,7 @@ Google 無隸屬、合作或背書關係。
 | [Phonebook](apps/x10i-phonebook-1.0/) | 1.0 | Round 42 | 通過 | 通過 |
 | [Alarm Clock](apps/xperia-x10i-alarm-clock-2.1-update1/) | 2.1-update1 | Round 6 | 通過 | 通過 |
 | [Messaging](apps/xperia-x10i-messaging-2.1-update1/) | 2.1-update1 | v16 | 通過 | 通過 |
+| [Calculator](apps/xperia-x10i-calculator-2.1-update1/) | 2.1-update1 | Responsive v4 | 通過 | 通過 |
 
 ## 公開原則
 
@@ -33,4 +34,5 @@ Google 無隸屬、合作或背書關係。
 - [Phonebook 1.0 個案](apps/x10i-phonebook-1.0/)
 - [Alarm Clock 2.1-update1 個案](apps/xperia-x10i-alarm-clock-2.1-update1/)
 - [Messaging 2.1-update1 個案](apps/xperia-x10i-messaging-2.1-update1/)
+- [Calculator 2.1-update1 個案](apps/xperia-x10i-calculator-2.1-update1/)
 - [專案公開與權利說明](LEGAL.md)

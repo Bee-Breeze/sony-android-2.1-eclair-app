@@ -1,0 +1,11 @@
+ba93cb7f0371ef4a87668580af07ba683bcfc628e7f7e1aaae3a73546676b7ab  ./NOTICE.md
+05e53c2b1b8e1aee184b69f725aa0935c2113f491ec2788fcc753e014f3ea9a8  ./PATCHES.md
+1b51b475b2353f1c6e6846c0e1714728746fea797e3cffd4903f5e9cf75180b8  ./README.md
+0e0b97b5b5cfecc58caca7cc4cffbe0244afe6cb173cbe91eccc520177301a16  ./TESTING.md
+94f2e15b638ac1d19c8c6e295a90daa56b0d6d10310a3e6c3e0a873e9c9ac6b9  ./patches/calculator-2.1-update1-portable-responsive-v4.patch
+cd0785ad86c8872dc6a40408a86d48a28fb8586100adcdacc865f8b973c2d5ab  ./screenshots/htc-android6-landscape.png
+68451adce0fe0353c493fc7bc9d2e29ef323eeb0ed768ef59d0f38c1ab84aece  ./screenshots/htc-android6-portrait.png
+39b496390745fb3f2c796d0fe7bb4b2d492d7444b35270c5a01e499851aa8839  ./screenshots/sony-android13-landscape.png
+3175b507a06c2961182cd308cc293684d2ef3e9d944285f5b9e413203b5dada8  ./screenshots/sony-android13-portrait.png
+f40de3274cc475ba861f38844e7df2d75e3b8139e16fd06ef89c50bcbad4aa08  ./scripts/build-and-sign.sh
+3e3a5c363ee25086f79f8ed16da728edbabdaa374986aa4bd6929e3c9abb610e  ./scripts/verify-input.sh
