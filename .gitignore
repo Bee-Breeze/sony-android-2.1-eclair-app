@@ -1,0 +1,12 @@
+*.apk
+*.apks
+*.aab
+*.keystore
+*.jks
+*.idsig
+*.ftf
+*.sin
+*.ta
+*.log
+.DS_Store
+._*
