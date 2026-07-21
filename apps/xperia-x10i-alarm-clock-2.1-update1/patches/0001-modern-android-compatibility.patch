@@ -1,0 +1,161 @@
+# Applies to an apktool decode of the stock X10i AlarmClock.apk.
+# The exact X10i semc_bg.png assets are intentionally not redistributed.
+
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -7,7 +7,8 @@
+     <uses-permission android:name="android.permission.DISABLE_KEYGUARD"/>
+     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+     <application android:icon="@drawable/ic_launcher_alarmclock" android:label="@string/app_label" android:theme="@style/BidiStyle">
+-        <provider android:authorities="com.android.alarmclock" android:name="AlarmProvider"/>
++        <meta-data android:name="android.max_aspect" android:value="2.4"/>
++        <provider android:authorities="com.android.alarmclock.x10i" android:name="AlarmProvider"/>
+         <activity android:configChanges="keyboard|keyboardHidden|navigation|orientation" android:icon="@drawable/ic_widget_analog_clock" android:label="@string/app_label" android:name="AlarmClock">
+             <intent-filter>
+                 <action android:name="android.intent.action.MAIN"/>
+--- a/res/values/styles.xml
++++ b/res/values/styles.xml
+@@ -7,9 +7,8 @@
+     </style>
+     <style name="alarm_alert" parent="@android:style/Theme.Dialog">
+         <item name="android:windowBackground">@android:color/transparent</item>
+-        <item name="android:directionality">leftToRight</item>
+     </style>
+-    <style name="BidiStyle" parent="@android:style/SEMCTheme">
+-        <item name="android:directionality">leftToRight</item>
++    <style name="BidiStyle" parent="@android:style/Theme.Material">
++        <item name="android:windowBackground">@drawable/semc_bg</item>
+     </style>
+ </resources>
+--- a/res/xml/settings.xml
++++ b/res/xml/settings.xml
+@@ -2,7 +2,7 @@
+ <PreferenceScreen android:title="@string/settings"
+   xmlns:android="http://schemas.android.com/apk/res/android">
+     <CheckBoxPreference android:title="@string/alarm_in_silent_mode_title" android:key="alarm_in_silent_mode" android:summary="@string/alarm_in_silent_mode_summary" />
+-    <VolumePreference android:persistent="false" android:title="@string/alarm_volume_title" android:summary="@string/alarm_volume_summary" android:dialogTitle="@string/alarm_volume_title" android:streamType="alarm" />
++    <Preference android:title="@string/alarm_volume_title" android:key="alarm_volume" android:summary="@string/alarm_volume_summary" />
+     <ListPreference android:entries="@array/snooze_duration_entries" android:title="@string/snooze_duration_title" android:key="snooze_duration" android:defaultValue="10" android:dialogTitle="@string/snooze_duration_title" android:entryValues="@array/snooze_duration_values" />
+     <ListPreference android:entries="@array/volume_button_setting_entries" android:title="@string/volume_button_setting_title" android:key="volume_button_setting" android:summary="@string/volume_button_setting_summary" android:defaultValue="2" android:entryValues="@array/volume_button_setting_values" />
+ </PreferenceScreen>
+--- a/smali/com/android/alarmclock/AlarmProvider.smali
++++ b/smali/com/android/alarmclock/AlarmProvider.smali
+@@ -28,7 +28,7 @@
+     .locals 4
+
+     .prologue
+-    const-string v3, "com.android.alarmclock"
++    const-string v3, "com.android.alarmclock.x10i"
+
+     .line 37
+     new-instance v0, Landroid/content/UriMatcher;
+@@ -42,7 +42,7 @@
+     .line 41
+     sget-object v0, Lcom/android/alarmclock/AlarmProvider;->sURLMatcher:Landroid/content/UriMatcher;
+
+-    const-string v1, "com.android.alarmclock"
++    const-string v1, "com.android.alarmclock.x10i"
+
+     const-string v1, "alarm"
+
+@@ -53,7 +53,7 @@
+     .line 42
+     sget-object v0, Lcom/android/alarmclock/AlarmProvider;->sURLMatcher:Landroid/content/UriMatcher;
+
+-    const-string v1, "com.android.alarmclock"
++    const-string v1, "com.android.alarmclock.x10i"
+
+     const-string v1, "alarm/#"
+
+--- a/smali/com/android/alarmclock/Alarm$Columns.smali
++++ b/smali/com/android/alarmclock/Alarm$Columns.smali
+@@ -67,7 +67,7 @@
+
+     .prologue
+     .line 74
+-    const-string v0, "content://com.android.alarmclock/alarm"
++    const-string v0, "content://com.android.alarmclock.x10i/alarm"
+
+     invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+--- a/smali/com/android/alarmclock/SetAlarm.smali
++++ b/smali/com/android/alarmclock/SetAlarm.smali
+@@ -790,8 +790,14 @@
+
+     .line 122
+     .local v6, "lv":Landroid/widget/ListView;
+-    invoke-virtual {v2, v6}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
++    invoke-virtual {v6}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
++
++    move-result-object v8
++
++    check-cast v8, Landroid/view/ViewGroup;
+
++    invoke-virtual {v8, v6}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
++
+     .line 126
+     new-instance v4, Landroid/widget/LinearLayout;
+
+--- a/smali/com/android/alarmclock/SettingsActivity.smali
++++ b/smali/com/android/alarmclock/SettingsActivity.smali
+@@ -160,7 +160,41 @@
+
+     .prologue
+     const-string v5, "mode_ringer_streams_affected"
++
++    const-string v3, "alarm_volume"
++
++    invoke-virtual {p2}, Landroid/preference/Preference;->getKey()Ljava/lang/String;
++
++    move-result-object v4
++
++    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_alarm_volume_done
++
++    const-string v3, "audio"
++
++    invoke-virtual {p0, v3}, Lcom/android/alarmclock/SettingsActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v3
+
++    check-cast v3, Landroid/media/AudioManager;
++
++    const/4 v4, 0x4
++
++    const/4 v0, 0x0
++
++    const/4 v1, 0x1
++
++    invoke-virtual {v3, v4, v0, v1}, Landroid/media/AudioManager;->adjustStreamVolume(III)V
++
++    const/4 v3, 0x1
++
++    return v3
++
++    :cond_alarm_volume_done
++
+     .line 59
+     const-string v3, "alarm_in_silent_mode"
+
+--- a/smali/com/android/alarmclock/AlarmKlaxon.smali
++++ b/smali/com/android/alarmclock/AlarmKlaxon.smali
+@@ -539,10 +539,14 @@
+
+     .prologue
+     .line 89
+-    new-instance v0, Landroid/os/Vibrator;
++    const-string v0, "vibrator"
+
+-    invoke-direct {v0}, Landroid/os/Vibrator;-><init>()V
++    invoke-virtual {p0, v0}, Lcom/android/alarmclock/AlarmKlaxon;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
+
++    check-cast v0, Landroid/os/Vibrator;
++
+     iput-object v0, p0, Lcom/android/alarmclock/AlarmKlaxon;->mVibrator:Landroid/os/Vibrator;
+
+     .line 91
